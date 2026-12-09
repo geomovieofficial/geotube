@@ -1,6 +1,8 @@
 // Enable a public APK link only after the app is ready for public distribution.
 // Example: publicApkUrl: "https://github.com/OWNER/geotube/releases/download/v1.0/GeoTube.apk"
-const releaseConfig = { publicApkUrl: "" };
+const releaseConfig = {
+  publicApkUrl: "https://github.com/geomovieofficial/geotube/releases/download/untagged-92ddca0d893eb5261812/geotube.apk"
+};
 if (releaseConfig.publicApkUrl) {
   try {
     const url = new URL(releaseConfig.publicApkUrl, window.location.href);
@@ -15,5 +17,7 @@ if (releaseConfig.publicApkUrl) {
         description.textContent = "Download GeoTube for Android. Review our Privacy Policy and Terms of Service before installation.";
       }
     }
-  } catch (_) { /* Keep the testing notice if the release link is invalid. */ }
+  } catch (_) {
+    /* Keep the testing notice if the release link is invalid. */
+  }
 }
